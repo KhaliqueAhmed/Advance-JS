@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promises</title>
+</head>
+<body>
+    <script>
+        function savetoDB(data){
+            return new Promise((resolve, reject)=>{
+                let netSpeed=Math.floor(Math.random()*10)+1;
+                if(netSpeed>4){
+                    resolve("successful: data saved.");
+                }
+                else{
+                    reject("failure: weak connection");
+                }
+            })
+        };
+
+        savetoDB('khalique Ahmed')
+        .then((result)=>{
+            console.log("Promise resolved.")
+            console.log("result of promise1: ", result)
+            return savetoDB("Student leadrer")
+        })
+        .then((result)=>{
+            console.log("data2 saved");
+            console.log("result of promise2: ", result)
+            return savetoDB("Web developer");
+        })
+        .then((result)=>{
+            console.log("data3 saved")
+            console.log("result of promise3: ", result)
+        })
+        .catch((error)=>{
+            console.log("Promise rejected");
+            console.log("error of promise: ", error)
+        })
+    </script>
+</body>
+</html>

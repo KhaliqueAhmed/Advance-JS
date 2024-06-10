@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback</title>
+</head>
+<body>
+    <script>
+        function fetchData(callback){
+            console.log("data is loading....");
+
+            setTimeout(()=>{
+                console.log("data is loaded......"); callback();
+            },2000 );
+        }
+        
+        function afterFetchData(){
+            console.log("i wil sort out it");
+        }
+
+        fetchData(afterFetchData);
+    </script>
+</body>
+</html>

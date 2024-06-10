@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async Function</title>
+</head>
+<body>
+    <h2>Async function</h2>
+
+    <script>
+      async  function greet (){
+
+        //throw 'page not found';
+            console.log("hello");
+        }
+
+        greet()
+        .then((result)=>{
+            console.log("promise resolved: ", result)
+        })
+
+        .catch((error)=>{
+            console.log('promise rejected: ', error)
+        })
+    </script>
+</body>
+</html>

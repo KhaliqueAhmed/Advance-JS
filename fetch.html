@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetch url</title>
+</head>
+<body>
+    
+    <script>
+        let url="https://catfact.ninja/fact";
+fetch(url)
+.then((res)=>{
+    console.log("Response: ",res);
+    return res.json();
+})
+
+
+.then((data)=>{
+    console.log("data: ",data)
+})
+
+.catch((err)=>{
+    console.log("error: ",err)
+})
+
+console.log("Khalique Ahmed")
+    </script>
+</body>
+</html>

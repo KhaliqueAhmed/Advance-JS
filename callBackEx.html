@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback hell</title>
+</head>
+<body>
+    <h1>Khalique Ahmed</h1>
+
+    <script>
+        function savetoDB(data, success, failure){
+            let netSpeed= Math.floor(Math.random()*10)+1;
+            if(netSpeed>4){
+                success();
+            }
+            else{
+                failure();
+            }
+        }
+
+        savetoDB("SSS",()=>{
+            console.log("success: data saved");
+
+            savetoDB("Navesh Jumani", ()=>{
+                console.log("Success2: data saved");
+                savetoDB("Abid Panhwar", ()=>{
+                    console.log("success3: data saved")
+                },()=>{
+                    console.log("failure3: data not saved")
+                })
+            }, ()=>{
+                console.log("failure2: data not saved")
+            })
+
+
+        },
+         ()=>{
+            console.log("failure: data failed due to net speed")
+        })
+    </script>
+</body>
+</html>
